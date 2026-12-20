@@ -1,3 +1,6 @@
 ﻿# Políticas do Rebeek
 
-Página pública: https://wesleyaviz873-lab.github.io/rebeek-politicas/privacidade.html
+Páginas públicas (GitHub Pages, domínio `rebeek.com`):
+
+- https://rebeek.com/privacidade
+- https://rebeek.com/excluir-conta
