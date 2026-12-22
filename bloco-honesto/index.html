@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <!--
-  Política de Privacidade do Bloco Honesto - versão 1.15 (22/12/2026).
+  Política de Privacidade do Bloco Honesto - versão 1.16 (22/12/2026).
   Publicada em https://rebeek.com/bloco-honesto/privacidade
   Fonte no repo wesleyaviz873-lab/rebeek-politicas: bloco-honesto/privacidade.html (e index.html).
-  Conta opcional com Google, progresso na nuvem e ranking global na API própria
-  (https://blocohonesto.rebeek.com). A loja de vozes extras está fora do ar nesta versão.
+  Conta opcional com Google, progresso na nuvem, perfil (nome próprio, nome de usuário, nickname,
+  avatar ilustrado ou foto), ranking global na API própria (https://blocohonesto.rebeek.com).
+  A loja de vozes extras está fora do ar nesta versão.
 -->
 <html lang="pt-BR">
 <head>
@@ -43,12 +44,13 @@ na área privada do aplicativo:</p>
   <li>recordes e estatísticas de jogo (pontuação, partidas concluídas, linhas, recordes do dia e da semana);</li>
   <li>preferências (som, música, vibração, narração, modo de depuração da narração e opção de gênero "Ele/Ela");</li>
   <li>perfil do Modo Extremo (XP, nível, moedas, melhorias, vidas, recorde e estatísticas);</li>
-  <li>partida em andamento salva, quando houver.</li>
+  <li>partida em andamento salva, quando houver;</li>
+  <li>preferência de jogador "Ele/Ela" e, quando você escolhe uma foto de perfil, uma cópia local da foto (recortada em 256×256) na pasta privada do app.</li>
 </ul>
 <p>Esses dados locais servem para manter o progresso e as preferências no aparelho e não são enviados
 ao desenvolvedor. O backup do Android está desativado (<code>allowBackup="false"</code>).</p>
 
-<h2>2. Conta Google e nuvem (opcional)</h2>
+<h2>2. Conta Google, perfil e nuvem (opcional)</h2>
 <p>Em <strong>Configurações → Conta e nuvem</strong> você pode optar por <strong>Entrar com Google</strong>.
 O login usa o Credential Manager do Android e o serviço de contas do Google. O aplicativo não vê nem
 armazena sua senha do Google. Após a autenticação, o Google entrega ao aplicativo um token de
@@ -58,7 +60,8 @@ nonce. Se a conferência falhar, a conta não é criada.</p>
 <p>Quando você entra, os seguintes dados são tratados no nosso servidor:</p>
 <ul>
   <li><strong>Conta:</strong> identificador da conta Google (<code>sub</code>), endereço de e-mail (somente se verificado pelo Google), nome do perfil Google, URL da foto de perfil (armazenada, mas não exibida no jogo), identificador interno da conta e datas de criação e último login.</li>
-  <li><strong>Apelido público:</strong> um nome de exibição derivado do nome do Google (até 24 letras, números, espaço, ponto, hífen ou sublinhado), mostrado no ranking.</li>
+  <li><strong>Perfil:</strong> nome próprio (privado, visível somente para você), nome de usuário público e único (até 20 caracteres: letras minúsculas, números, ponto ou sublinhado), nickname público (até 24 letras, números, espaço, ponto, hífen ou sublinhado) e preferência de jogador "Ele/Ela". O nickname e o nome de usuário aparecem no ranking; o nome próprio não.</li>
+  <li><strong>Avatar:</strong> você pode escolher um avatar ilustrado da biblioteca do app ou enviar uma foto sua. A foto é escolhida pelo seletor de imagens do Android (o app não pede permissão de armazenamento), recortada em quadrado 256×256, comprimida em JPEG e enviada por HTTPS à nossa API; no servidor ela fica limitada a 96 KB e é exibida a outros jogadores autenticados no ranking, junto do seu nickname e nome de usuário. Ao trocar a foto por um avatar ilustrado, a foto anterior é apagada do servidor. Ao excluir a conta, o avatar também é apagado.</li>
   <li><strong>Progresso na nuvem:</strong> melhor pontuação e estatísticas do Clássico (partidas e linhas), e perfil do Extremo (XP, moedas, melhorias, vidas, recorde, partidas e linhas). A partida em andamento, as preferências de som e os pacotes de voz não são enviados.</li>
   <li><strong>Ranking:</strong> para cada modo (Clássico e Extremo), a melhor pontuação, a quantidade de linhas da partida enviada e a data/hora do registro, usados para montar a classificação e coibir abuso.</li>
   <li><strong>Sessão:</strong> um token de sessão aleatório e opaco, válido por 30 dias. O token fica no aparelho; no servidor guardamos apenas o hash SHA-256 dele.</li>
@@ -71,14 +74,15 @@ a outros jogadores que usam o ranking.</p>
 <p>O aplicativo solicita apenas duas permissões normais do Android:</p>
 <ul>
   <li><code>android.permission.VIBRATE</code> - usada para a vibração do jogo;</li>
-  <li><code>android.permission.INTERNET</code> - usada apenas para o login opcional, o salvamento na nuvem, o ranking e a abertura da política de privacidade. O jogo, com as vozes oficiais embutidas, funciona sem internet.</li>
+  <li><code>android.permission.INTERNET</code> - usada apenas para o login opcional, o perfil e o avatar, o salvamento na nuvem, o ranking e a abertura da política de privacidade. O jogo, com as vozes oficiais embutidas, funciona sem internet.</li>
 </ul>
 <p>Não são solicitadas permissões de localização, contatos, câmera, microfone, armazenamento ou acesso
-a arquivos. O aplicativo não usa SDKs de anúncios, analytics ou redes sociais.</p>
+a arquivos. Para escolher uma foto de perfil, o app usa o seletor de imagens do próprio Android, que
+concede acesso somente à imagem escolhida. O aplicativo não usa SDKs de anúncios, analytics ou redes sociais.</p>
 
 <h2>4. Para que usamos os dados e base legal (LGPD)</h2>
 <ul>
-  <li><strong>Salvar o progresso na nuvem e exibir o ranking</strong> - mediante a sua escolha de entrar com Google e usar esses recursos (execução do serviço solicitado e consentimento, conforme art. 7º da LGPD).</li>
+  <li><strong>Salvar o progresso na nuvem, personalizar o perfil e exibir o ranking</strong> - mediante a sua escolha de entrar com Google e usar esses recursos (execução do serviço solicitado e consentimento, conforme art. 7º da LGPD).</li>
   <li><strong>Segurança e prevenção a abuso</strong> - limitar requisições, impedir fraude e proteger o serviço (legítimo interesse, art. 7º, IX).</li>
   <li><strong>Atender pedidos de exclusão e direitos do titular</strong> - cumprimento de obrigação legal e exercício regular de direitos.</li>
 </ul>
@@ -100,20 +104,21 @@ genérica.</p>
 
 <h2>6. Retenção e exclusão</h2>
 <ul>
-  <li><strong>Conta, progresso e ranking:</strong> mantidos enquanto a conta existir. Ao usar <strong>Excluir conta e dados na nuvem</strong> no app, a conta e os registros associados (perfil, sessões, progresso salvo, histórico de pontuações e melhores pontuações) são apagados do banco de produção. A ação é imediata e não pode ser desfeita.</li>
+  <li><strong>Conta, perfil, progresso e ranking:</strong> mantidos enquanto a conta existir. Você pode alterar nome próprio, nome de usuário, nickname, avatar e "Ele/Ela" a qualquer momento em Configurações → Minha conta; ao escolher um avatar ilustrado, a foto anterior é apagada do servidor. Ao usar <strong>Excluir conta e dados na nuvem</strong> no app, a conta e os registros associados (perfil, nome de usuário, nome próprio, avatar/foto, sessões, progresso salvo, histórico de pontuações e melhores pontuações) são apagados do banco de produção. A ação é imediata e não pode ser desfeita.</li>
   <li><strong>Exclusão por e-mail:</strong> se não tiver mais o app instalado, envie um pedido para <a href="mailto:suporte@rebeek.com">suporte@rebeek.com</a> usando o mesmo e-mail da conta Google. Confirmamos o pedido e concluímos a exclusão em até 30 dias.</li>
   <li><strong>Sessões:</strong> expiram em 30 dias e são removidas do banco; sessões expiradas do mesmo usuário são limpas em novos logins.</li>
   <li><strong>Contadores de proteção contra abuso:</strong> registros temporários de rate limit são descartados conforme a janela de cada limite e limpezas periódicas.</li>
   <li><strong>Backups:</strong> são gerados diariamente para recuperação de desastres. A cópia local é descartada após 14 dias; cópias em armazenamento privado na nuvem são mantidas em ciclo de retenção e usadas somente para restauração em caso de falha, não para consulta rotineira.</li>
-  <li><strong>Dados locais:</strong> a exclusão da conta na nuvem não apaga os dados do aparelho. Para apagá-los, limpe os dados do aplicativo nas configurações do Android ou desinstale o jogo.</li>
+  <li><strong>Dados locais:</strong> a exclusão da conta na nuvem não apaga os dados do aparelho. A cópia local da foto de perfil é apagada ao sair da conta; para apagar os demais dados locais, limpe os dados do aplicativo nas configurações do Android ou desinstale o jogo.</li>
 </ul>
 
 <h2>7. Segurança</h2>
 <p>O aplicativo usa HTTPS obrigatório, sem tráfego em texto claro, e confia apenas nos certificados do
 sistema. A API valida o token do Google com as chaves públicas oficiais (JWKS) e usa consultas SQL
-parametrizadas, sessões opacas com hash, limites de requisição e cabeçalhos de segurança. O servidor
-roda em contêineres com privilégios reduzidos e o banco fica em rede interna isolada. O código de
-release é ofuscado/otimizado (R8).</p>
+parametrizadas, sessões opacas com hash, limites de requisição e cabeçalhos de segurança. O envio de
+foto de perfil aceita somente JPEG dentro dos limites de tamanho e dimensão, é autenticado e servido
+com tipo fixo `image/jpeg`. O servidor roda em contêineres com privilégios reduzidos e o banco fica em
+rede interna isolada. O código de release é ofuscado/otimizado (R8).</p>
 
 <h2>8. Seus direitos (LGPD)</h2>
 <p>Nos termos da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), você pode solicitar
