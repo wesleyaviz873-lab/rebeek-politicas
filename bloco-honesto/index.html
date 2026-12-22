@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <!--
-  Rascunho preenchido em 22/12/2026 a partir de docs/privacidade.html (texto offline mantido).
-  Antes de publicar, confirmar com o dono:
-  1) grafia/nome legal do controlador (preenchido com o nome público "Wesley Aviz");
-  2) uso do e-mail suporte@rebeek.com (contato atual de privacidade/suporte do Rebeek);
-  3) data de vigência (22/12/2026).
-  Ver docs/PRIVACIDADE-HOSPEDAGEM.md.
+  Política de Privacidade do Bloco Honesto - versão 1.15 (22/12/2026).
+  Publicada em https://rebeek.com/bloco-honesto/privacidade
+  Fonte no repo wesleyaviz873-lab/rebeek-politicas: bloco-honesto/privacidade.html (e index.html).
+  Conta opcional com Google, progresso na nuvem e ranking global na API própria
+  (https://blocohonesto.rebeek.com). A loja de vozes extras está fora do ar nesta versão.
 -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Política de Privacidade — Bloco Honesto</title>
+<title>Política de Privacidade - Bloco Honesto</title>
 <style>
   :root { color-scheme: light dark; }
   body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.6;
@@ -21,79 +20,114 @@
   .meta { opacity: .75; font-size: .92rem; }
   .box { border: 1px solid #8886; border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
   ul { padding-left: 1.2rem; }
+  code { font-size: .95em; }
 </style>
 </head>
 <body>
-<h1>Política de Privacidade — Bloco Honesto</h1>
+<h1>Política de Privacidade - Bloco Honesto</h1>
 <p class="meta">Aplicativo: <strong>Bloco Honesto</strong> (pacote <code>com.blocohonesto.game</code>)<br>
 Desenvolvedor: <strong>Wesley Aviz</strong><br>
 Contato (suporte e privacidade): <strong><a href="mailto:suporte@rebeek.com">suporte@rebeek.com</a></strong><br>
 Vigência: <strong>22 de dezembro de 2026</strong></p>
 
 <div class="box">
-<strong>Resumo em uma frase:</strong> o Bloco Honesto é um jogo de blocos 100% offline; ele
-<strong>não coleta, não transmite e não compartilha dados pessoais</strong> e não exige cadastro ou login.
+<strong>Resumo em uma frase:</strong> o Bloco Honesto funciona offline como convidado; de forma
+<strong>opcional</strong>, você pode entrar com uma conta Google para salvar o progresso na nuvem e
+participar do ranking global. Não há anúncios, rastreadores, analytics nem venda de dados.
 </div>
 
-<h2>1. Quais dados o aplicativo trata</h2>
-<p>O aplicativo não possui servidor, não se conecta à internet (não pede a permissão
-<code>INTERNET</code>) e não usa SDKs de anúncios, analytics, crashes ou redes sociais.
-Os únicos dados existentes ficam gravados <strong>localmente no próprio aparelho</strong>, para o
-funcionamento do jogo:</p>
+<h2>1. Quais dados ficam no aparelho</h2>
+<p>Sem login, o jogo funciona normalmente e os dados ficam gravados <strong>somente no aparelho</strong>,
+na área privada do aplicativo:</p>
 <ul>
-  <li>recordes e estatísticas de jogo (pontuação, partidas, linhas, combos, recordes do dia e da semana);</li>
-  <li>preferências (som, música, vibração, narração, modo de depuração da narração, opção de gênero "Ele/Ela");</li>
+  <li>recordes e estatísticas de jogo (pontuação, partidas concluídas, linhas, recordes do dia e da semana);</li>
+  <li>preferências (som, música, vibração, narração, modo de depuração da narração e opção de gênero "Ele/Ela");</li>
   <li>perfil do Modo Extremo (XP, nível, moedas, melhorias, vidas, recorde e estatísticas);</li>
   <li>partida em andamento salva, quando houver.</li>
 </ul>
-<p>Esses dados servem exclusivamente para manter o progresso e as preferências do jogador no
-aparelho. Eles <strong>não são enviados ao desenvolvedor nem a terceiros</strong>, não são usados para
-publicidade, perfilamento ou decisões automatizadas, e não incluem nome, e-mail, telefone, contatos,
-localização, fotos, arquivos, identificadores de publicidade ou qualquer outro dado pessoal.</p>
+<p>Esses dados locais servem para manter o progresso e as preferências no aparelho e não são enviados
+ao desenvolvedor. O backup do Android está desativado (<code>allowBackup="false"</code>).</p>
 
-<h2>2. Permissões</h2>
-<p>O aplicativo solicita apenas a permissão <code>android.permission.VIBRATE</code>, usada para a
-vibração do jogo. Não são solicitadas permissões de internet, localização, contatos, câmera,
-microfone, armazenamento ou acesso a arquivos.</p>
+<h2>2. Conta Google e nuvem (opcional)</h2>
+<p>Em <strong>Configurações → Conta e nuvem</strong> você pode optar por <strong>Entrar com Google</strong>.
+O login usa o Credential Manager do Android e o serviço de contas do Google. O aplicativo não vê nem
+armazena sua senha do Google. Após a autenticação, o Google entrega ao aplicativo um token de
+identidade (ID token), que é enviado por HTTPS à nossa API própria
+(<code>https://blocohonesto.rebeek.com</code>) para conferência de assinatura, público, validade e
+nonce. Se a conferência falhar, a conta não é criada.</p>
+<p>Quando você entra, os seguintes dados são tratados no nosso servidor:</p>
+<ul>
+  <li><strong>Conta:</strong> identificador da conta Google (<code>sub</code>), endereço de e-mail (somente se verificado pelo Google), nome do perfil Google, URL da foto de perfil (armazenada, mas não exibida no jogo), identificador interno da conta e datas de criação e último login.</li>
+  <li><strong>Apelido público:</strong> um nome de exibição derivado do nome do Google (até 24 letras, números, espaço, ponto, hífen ou sublinhado), mostrado no ranking.</li>
+  <li><strong>Progresso na nuvem:</strong> melhor pontuação e estatísticas do Clássico (partidas e linhas), e perfil do Extremo (XP, moedas, melhorias, vidas, recorde, partidas e linhas). A partida em andamento, as preferências de som e os pacotes de voz não são enviados.</li>
+  <li><strong>Ranking:</strong> para cada modo (Clássico e Extremo), a melhor pontuação, a quantidade de linhas da partida enviada e a data/hora do registro, usados para montar a classificação e coibir abuso.</li>
+  <li><strong>Sessão:</strong> um token de sessão aleatório e opaco, válido por 30 dias. O token fica no aparelho; no servidor guardamos apenas o hash SHA-256 dele.</li>
+  <li><strong>Proteção contra abuso:</strong> para limitar requisições, o endereço IP de origem é reduzido a um prefixo IPv4 ou IPv6 /64 e guardado apenas como hash, junto de contadores temporários de requisições. Não gravamos o IP completo no banco de dados.</li>
+</ul>
+<p>O e-mail <strong>não é exibido publicamente</strong> no ranking. O apelido e a pontuação são visíveis
+a outros jogadores que usam o ranking.</p>
 
-<h2>3. Armazenamento local, backup e exclusão</h2>
-<p>Os dados listados no item 1 ficam nas preferências locais do aplicativo, na área privada do app no
-aparelho. O backup em nuvem e a transferência entre aparelhos estão <strong>desativados</strong> no
-aplicativo (<code>allowBackup="false"</code>). Ao desinstalar o aplicativo, esses dados são apagados
-pelo sistema. Como o desenvolvedor não recebe nem armazena dados pessoais, não há dados em poder do
-desenvolvedor para exportar ou excluir; dúvidas podem ser enviadas ao contato acima.</p>
+<h2>3. Permissões</h2>
+<p>O aplicativo solicita apenas duas permissões normais do Android:</p>
+<ul>
+  <li><code>android.permission.VIBRATE</code> - usada para a vibração do jogo;</li>
+  <li><code>android.permission.INTERNET</code> - usada apenas para o login opcional, o salvamento na nuvem, o ranking e a abertura da política de privacidade. O jogo, com as vozes oficiais embutidas, funciona sem internet.</li>
+</ul>
+<p>Não são solicitadas permissões de localização, contatos, câmera, microfone, armazenamento ou acesso
+a arquivos. O aplicativo não usa SDKs de anúncios, analytics ou redes sociais.</p>
 
-<h2>4. Compartilhamento e terceiros</h2>
-<p>O aplicativo não contém anúncios, compras dentro do app, ferramentas de análise, rastreadores ou
-SDKs de terceiros. Nenhuma informação é vendida, alugada ou compartilhada com terceiros.</p>
+<h2>4. Para que usamos os dados e base legal (LGPD)</h2>
+<ul>
+  <li><strong>Salvar o progresso na nuvem e exibir o ranking</strong> - mediante a sua escolha de entrar com Google e usar esses recursos (execução do serviço solicitado e consentimento, conforme art. 7º da LGPD).</li>
+  <li><strong>Segurança e prevenção a abuso</strong> - limitar requisições, impedir fraude e proteger o serviço (legítimo interesse, art. 7º, IX).</li>
+  <li><strong>Atender pedidos de exclusão e direitos do titular</strong> - cumprimento de obrigação legal e exercício regular de direitos.</li>
+</ul>
+<p>Você pode sair da conta a qualquer momento em <strong>Configurações → Conta e nuvem → Sair</strong>.
+Sair apaga a sessão do aparelho, mas mantém o progresso na nuvem; para apagar a conta e os dados
+associados, use <strong>Excluir conta e dados na nuvem</strong> (veja o item 6).</p>
 
-<h2>5. Crianças e adolescentes</h2>
-<p>O aplicativo não coleta dados de nenhum usuário, incluindo crianças e adolescentes. Caso o
-desenvolvedor venha a direcionar o aplicativo a um público infantil na loja de aplicativos, as regras
-específicas dessa categoria serão observadas.</p>
+<h2>5. Compartilhamento, operadores e terceiros</h2>
+<p>Nós não vendemos, alugamos nem compartilhamos dados para publicidade ou perfilamento. Para operar o
+serviço, usamos os seguintes operadores:</p>
+<ul>
+  <li><strong>Google</strong> - autenticação da conta Google (Login com Google). O tratamento pelo Google segue as políticas e os termos do próprio Google.</li>
+  <li><strong>Cloudflare</strong> - túnel/proxy HTTPS de <code>blocohonesto.rebeek.com</code>, hospedagem das páginas estáticas em <code>rebeek.com</code> e armazenamento privado de cópias de backup (Cloudflare R2). Como em qualquer acesso à internet, o provedor pode registrar dados técnicos de conexão (como IP, data/hora, user-agent e recurso acessado) em logs de segurança e funcionamento.</li>
+  <li><strong>Servidor próprio do desenvolvedor</strong> - banco PostgreSQL dedicado ao Bloco Honesto, separado de outros projetos, com acesso restrito.</li>
+</ul>
+<p>Os dados de conta, progresso e ranking não são usados para outras finalidades. Logs internos da API
+não registram tokens, e-mails nem o corpo das requisições; erros internos são registrados de forma
+genérica.</p>
 
-<h2>6. Segurança</h2>
-<p>O aplicativo é desenvolvido sem acesso à rede, sem login e com o mínimo de permissões. O backup
-local fica desativado e o código de release é ofuscado/otimizado (R8). Como os dados de jogo ficam
-somente no aparelho, a segurança física e o bloqueio de tela do dispositivo protegem o acesso a eles.</p>
+<h2>6. Retenção e exclusão</h2>
+<ul>
+  <li><strong>Conta, progresso e ranking:</strong> mantidos enquanto a conta existir. Ao usar <strong>Excluir conta e dados na nuvem</strong> no app, a conta e os registros associados (perfil, sessões, progresso salvo, histórico de pontuações e melhores pontuações) são apagados do banco de produção. A ação é imediata e não pode ser desfeita.</li>
+  <li><strong>Exclusão por e-mail:</strong> se não tiver mais o app instalado, envie um pedido para <a href="mailto:suporte@rebeek.com">suporte@rebeek.com</a> usando o mesmo e-mail da conta Google. Confirmamos o pedido e concluímos a exclusão em até 30 dias.</li>
+  <li><strong>Sessões:</strong> expiram em 30 dias e são removidas do banco; sessões expiradas do mesmo usuário são limpas em novos logins.</li>
+  <li><strong>Contadores de proteção contra abuso:</strong> registros temporários de rate limit são descartados conforme a janela de cada limite e limpezas periódicas.</li>
+  <li><strong>Backups:</strong> são gerados diariamente para recuperação de desastres. A cópia local é descartada após 14 dias; cópias em armazenamento privado na nuvem são mantidas em ciclo de retenção e usadas somente para restauração em caso de falha, não para consulta rotineira.</li>
+  <li><strong>Dados locais:</strong> a exclusão da conta na nuvem não apaga os dados do aparelho. Para apagá-los, limpe os dados do aplicativo nas configurações do Android ou desinstale o jogo.</li>
+</ul>
 
-<h2>7. Legislação aplicável (LGPD)</h2>
-<p>Esta política é redigida em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº
-13.709/2018 — LGPD). O desenvolvedor indicado no topo desta política, pessoa física, é o controlador
-responsável pelo aplicativo e atende diretamente as solicitações dos titulares pelo e-mail de contato
-acima, sem encarregado (DPO) distinto indicado.</p>
-<p>Como o aplicativo é 100% offline e não envia dados ao desenvolvedor, não há dados pessoais em poder
-do desenvolvedor para confirmar, acessar, corrigir, exportar ou eliminar. Ainda assim, nos termos do
-art. 18 da LGPD, o titular pode entrar em contato pelo e-mail acima para exercer os direitos previstos
-em lei — entre eles confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio
-ou eliminação de dados desnecessários, portabilidade, informação sobre compartilhamento e revogação de
-consentimento — e receberá resposta no prazo legal.</p>
-<p>Os dados de jogo permanecem somente no aparelho do jogador e podem ser apagados a qualquer momento
-pelo próprio titular ao limpar os dados do aplicativo ou desinstalá-lo (item 3). Se você acredita que
-algum dado seu foi tratado de forma diferente, entre em contato pelo e-mail acima para que possamos
-responder e, se necessário, corrigir esta política.</p>
+<h2>7. Segurança</h2>
+<p>O aplicativo usa HTTPS obrigatório, sem tráfego em texto claro, e confia apenas nos certificados do
+sistema. A API valida o token do Google com as chaves públicas oficiais (JWKS) e usa consultas SQL
+parametrizadas, sessões opacas com hash, limites de requisição e cabeçalhos de segurança. O servidor
+roda em contêineres com privilégios reduzidos e o banco fica em rede interna isolada. O código de
+release é ofuscado/otimizado (R8).</p>
 
-<h2>8. Alterações</h2>
+<h2>8. Seus direitos (LGPD)</h2>
+<p>Nos termos da Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018), você pode solicitar
+confirmação de tratamento, acesso, correção, anonimização, bloqueio ou eliminação de dados,
+portabilidade, informação sobre compartilhamento e revogação de consentimento. Você pode excluir a
+conta diretamente no app ou entrar em contato pelo e-mail <a href="mailto:suporte@rebeek.com">suporte@rebeek.com</a>.
+O desenvolvedor indicado no topo desta política é o controlador dos dados e responderá no prazo legal.</p>
+
+<h2>9. Crianças e adolescentes</h2>
+<p>O aplicativo não é direcionado a menores de 13 anos e não coleta intencionalmente dados de
+crianças. Se um responsável acreditar que uma criança criou uma conta, entre em contato para que
+possamos excluí-la.</p>
+
+<h2>10. Alterações</h2>
 <p>Esta política pode ser atualizada para refletir mudanças no aplicativo ou na legislação. A versão
 vigente será sempre publicada nesta mesma página, com a data de atualização indicada no topo.</p>
 </body>
