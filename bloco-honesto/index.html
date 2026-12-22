@@ -1,11 +1,10 @@
 <!DOCTYPE html>
 <!--
-  Rascunho preenchido em 22/12/2026 a partir de docs/privacidade.html (texto offline mantido).
-  Antes de publicar, confirmar com o dono:
-  1) grafia/nome legal do controlador (preenchido com o nome público "Wesley Aviz");
-  2) uso do e-mail suporte@rebeek.com (contato atual de privacidade/suporte do Rebeek);
-  3) data de vigência (22/12/2026).
-  Ver docs/PRIVACIDADE-HOSPEDAGEM.md.
+  Política de privacidade do Bloco Honesto — versão 1.14 (22/12/2026).
+  Publicada em https://rebeek.com/bloco-honesto/privacidade
+  Fonte no repo wesleyaviz873-lab/rebeek-politicas: bloco-honesto/privacidade.html (e index.html).
+  Atualizada para refletir Configurações → Vozes e narradores (catálogo/download HTTPS opcional de
+  pacotes de voz em rebeek.com/bloco-honesto/vozes/, com assinatura digital e SHA-256).
 -->
 <html lang="pt-BR">
 <head>
@@ -21,6 +20,7 @@
   .meta { opacity: .75; font-size: .92rem; }
   .box { border: 1px solid #8886; border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
   ul { padding-left: 1.2rem; }
+  code { font-size: .95em; }
 </style>
 </head>
 <body>
@@ -31,69 +31,96 @@ Contato (suporte e privacidade): <strong><a href="mailto:suporte@rebeek.com">sup
 Vigência: <strong>22 de dezembro de 2026</strong></p>
 
 <div class="box">
-<strong>Resumo em uma frase:</strong> o Bloco Honesto é um jogo de blocos 100% offline; ele
-<strong>não coleta, não transmite e não compartilha dados pessoais</strong> e não exige cadastro ou login.
+<strong>Resumo em uma frase:</strong> o Bloco Honesto funciona offline; a internet é usada apenas,
+de forma opcional, para baixar pacotes de vozes extras do site oficial em <code>rebeek.com</code>.
+O aplicativo <strong>não coleta, não transmite e não compartilha dados pessoais</strong> e não exige
+cadastro ou login.
 </div>
 
 <h2>1. Quais dados o aplicativo trata</h2>
-<p>O aplicativo não possui servidor, não se conecta à internet (não pede a permissão
-<code>INTERNET</code>) e não usa SDKs de anúncios, analytics, crashes ou redes sociais.
-Os únicos dados existentes ficam gravados <strong>localmente no próprio aparelho</strong>, para o
-funcionamento do jogo:</p>
+<p>O aplicativo não possui conta nem servidor próprio e não usa SDKs de anúncios, analytics, crashes
+ou redes sociais. Os dados existentes ficam gravados <strong>localmente no próprio aparelho</strong>,
+na área privada do app, para o funcionamento do jogo:</p>
 <ul>
   <li>recordes e estatísticas de jogo (pontuação, partidas, linhas, combos, recordes do dia e da semana);</li>
-  <li>preferências (som, música, vibração, narração, modo de depuração da narração, opção de gênero "Ele/Ela");</li>
+  <li>preferências (som, música, vibração, narração, modo de depuração da narração, opção de gênero "Ele/Ela" e pacote de voz ativo);</li>
   <li>perfil do Modo Extremo (XP, nível, moedas, melhorias, vidas, recorde e estatísticas);</li>
-  <li>partida em andamento salva, quando houver.</li>
+  <li>partida em andamento salva, quando houver;</li>
+  <li>pacotes de vozes extras baixados ou importados pelo próprio jogador (arquivos de áudio e metadados do pacote).</li>
 </ul>
-<p>Esses dados servem exclusivamente para manter o progresso e as preferências do jogador no
-aparelho. Eles <strong>não são enviados ao desenvolvedor nem a terceiros</strong>, não são usados para
-publicidade, perfilamento ou decisões automatizadas, e não incluem nome, e-mail, telefone, contatos,
-localização, fotos, arquivos, identificadores de publicidade ou qualquer outro dado pessoal.</p>
+<p>Esses dados servem exclusivamente para manter o progresso, as preferências e as vozes escolhidas
+pelo jogador no aparelho. Eles <strong>não são enviados ao desenvolvedor nem a terceiros</strong>,
+não são usados para publicidade, perfilamento ou decisões automatizadas, e não incluem nome, e-mail,
+telefone, contatos, localização, fotos, arquivos pessoais, identificadores de publicidade ou qualquer
+outro dado pessoal.</p>
 
 <h2>2. Permissões</h2>
-<p>O aplicativo solicita apenas a permissão <code>android.permission.VIBRATE</code>, usada para a
-vibração do jogo. Não são solicitadas permissões de internet, localização, contatos, câmera,
-microfone, armazenamento ou acesso a arquivos.</p>
+<p>O aplicativo solicita apenas duas permissões normais do Android:</p>
+<ul>
+  <li><code>android.permission.VIBRATE</code> — usada para a vibração do jogo;</li>
+  <li><code>android.permission.INTERNET</code> — usada <strong>somente</strong> para acessar o catálogo e os pacotes de vozes extras em <code>https://rebeek.com/bloco-honesto/vozes/</code>, quando o jogador escolhe baixar uma voz. O jogo inteiro, com a voz oficial embutida, funciona sem internet.</li>
+</ul>
+<p>Não são solicitadas permissões de localização, contatos, câmera, microfone, armazenamento ou acesso
+a arquivos. A importação manual de um pacote de voz usa o seletor de documentos do próprio Android,
+sem conceder ao aplicativo acesso amplo ao armazenamento.</p>
 
-<h2>3. Armazenamento local, backup e exclusão</h2>
-<p>Os dados listados no item 1 ficam nas preferências locais do aplicativo, na área privada do app no
-aparelho. O backup em nuvem e a transferência entre aparelhos estão <strong>desativados</strong> no
-aplicativo (<code>allowBackup="false"</code>). Ao desinstalar o aplicativo, esses dados são apagados
-pelo sistema. Como o desenvolvedor não recebe nem armazena dados pessoais, não há dados em poder do
-desenvolvedor para exportar ou excluir; dúvidas podem ser enviadas ao contato acima.</p>
+<h2>3. Pacotes de vozes extras e conexão com a internet</h2>
+<p>Em <strong>Configurações → Vozes e narradores</strong> o jogador pode ver as vozes disponíveis e,
+se quiser, baixar uma voz extra. Nesse caso, o aplicativo faz requisições HTTPS somente leitura para
+<code>https://rebeek.com/bloco-honesto/vozes/</code> (catálogo <code>catalogo.json</code> e o arquivo
+<code>.bpvoice</code> escolhido), hospedado em página estática do GitHub Pages.</p>
+<ul>
+  <li>O aplicativo <strong>não envia</strong> login, senha, conta Google, identificador do aparelho, identificador de publicidade, localização, contatos nem conteúdo de arquivos. As requisições não levam cookies nem parâmetros de rastreamento.</li>
+  <li>Como em qualquer acesso à internet, o provedor de hospedagem (GitHub, Inc.) pode registrar dados técnicos padrão de acesso — como endereço IP, data e hora, tipo de navegador/cliente (user-agent) e arquivo solicitado — em seus logs de segurança e funcionamento, conforme a política de privacidade do próprio GitHub. O desenvolvedor não usa esses logs para identificar, perfilhar ou rastrear jogadores e não os combina com outras informações.</li>
+  <li>Para proteção contra arquivos adulterados, o catálogo é assinado digitalmente (ECDSA P-256) e cada pacote tem o seu SHA-256 conferido antes de ser instalado; o que não passar na verificação é recusado e apagado.</li>
+  <li>O pacote baixado fica salvo apenas na área privada do aplicativo, no aparelho, e pode ser removido pelo próprio jogador em Configurações → Vozes e narradores (ou ao desinstalar o app). Nada do pacote é enviado de volta ao desenvolvedor.</li>
+</ul>
 
-<h2>4. Compartilhamento e terceiros</h2>
+<h2>4. Armazenamento local, backup e exclusão</h2>
+<p>Os dados listados no item 1 ficam nas preferências e na área privada do aplicativo, no aparelho.
+O backup em nuvem e a transferência entre aparelhos estão <strong>desativados</strong> no aplicativo
+(<code>allowBackup="false"</code>). Ao desinstalar o aplicativo, todos esses dados e pacotes baixados
+são apagados pelo sistema. Pacotes de voz extras também podem ser removidos dentro do app. Como o
+desenvolvedor não recebe nem armazena dados pessoais, não há dados em poder do desenvolvedor para
+exportar ou excluir; dúvidas podem ser enviadas ao contato acima.</p>
+
+<h2>5. Compartilhamento e terceiros</h2>
 <p>O aplicativo não contém anúncios, compras dentro do app, ferramentas de análise, rastreadores ou
-SDKs de terceiros. Nenhuma informação é vendida, alugada ou compartilhada com terceiros.</p>
+SDKs de terceiros. A única infraestrutura externa envolvida é a hospedagem estática desta política e
+dos pacotes de voz no GitHub Pages (<code>rebeek.com</code>), que apenas entrega os arquivos e registra
+logs técnicos de acesso conforme descrito no item 3. Nenhuma informação é vendida, alugada ou
+compartilhada com terceiros.</p>
 
-<h2>5. Crianças e adolescentes</h2>
+<h2>6. Crianças e adolescentes</h2>
 <p>O aplicativo não coleta dados de nenhum usuário, incluindo crianças e adolescentes. Caso o
 desenvolvedor venha a direcionar o aplicativo a um público infantil na loja de aplicativos, as regras
 específicas dessa categoria serão observadas.</p>
 
-<h2>6. Segurança</h2>
-<p>O aplicativo é desenvolvido sem acesso à rede, sem login e com o mínimo de permissões. O backup
-local fica desativado e o código de release é ofuscado/otimizado (R8). Como os dados de jogo ficam
-somente no aparelho, a segurança física e o bloqueio de tela do dispositivo protegem o acesso a eles.</p>
+<h2>7. Segurança</h2>
+<p>O aplicativo usa HTTPS obrigatório (sem tráfego em texto claro), confia apenas nos certificados do
+sistema, não possui WebView, não executa código baixado e valida digitalmente o catálogo e cada pacote
+de voz (assinatura ECDSA e SHA-256) antes de instalar. O backup local fica desativado e o código de
+release é ofuscado/otimizado (R8). Como os dados de jogo ficam somente no aparelho, a segurança física
+e o bloqueio de tela do dispositivo protegem o acesso a eles.</p>
 
-<h2>7. Legislação aplicável (LGPD)</h2>
+<h2>8. Legislação aplicável (LGPD)</h2>
 <p>Esta política é redigida em conformidade com a Lei Geral de Proteção de Dados Pessoais (Lei nº
 13.709/2018 — LGPD). O desenvolvedor indicado no topo desta política, pessoa física, é o controlador
 responsável pelo aplicativo e atende diretamente as solicitações dos titulares pelo e-mail de contato
 acima, sem encarregado (DPO) distinto indicado.</p>
-<p>Como o aplicativo é 100% offline e não envia dados ao desenvolvedor, não há dados pessoais em poder
-do desenvolvedor para confirmar, acessar, corrigir, exportar ou eliminar. Ainda assim, nos termos do
-art. 18 da LGPD, o titular pode entrar em contato pelo e-mail acima para exercer os direitos previstos
-em lei — entre eles confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio
-ou eliminação de dados desnecessários, portabilidade, informação sobre compartilhamento e revogação de
-consentimento — e receberá resposta no prazo legal.</p>
-<p>Os dados de jogo permanecem somente no aparelho do jogador e podem ser apagados a qualquer momento
-pelo próprio titular ao limpar os dados do aplicativo ou desinstalá-lo (item 3). Se você acredita que
-algum dado seu foi tratado de forma diferente, entre em contato pelo e-mail acima para que possamos
+<p>O aplicativo não envia dados pessoais ao desenvolvedor. Os dados de jogo e os pacotes de voz ficam
+no aparelho do jogador; os logs técnicos do provedor de hospedagem são usados apenas para segurança e
+funcionamento do acesso aos arquivos estáticos. Ainda assim, nos termos do art. 18 da LGPD, o titular
+pode entrar em contato pelo e-mail acima para exercer os direitos previstos em lei — entre eles
+confirmação da existência de tratamento, acesso, correção, anonimização, bloqueio ou eliminação de
+dados desnecessários, portabilidade, informação sobre compartilhamento e revogação de consentimento —
+e receberá resposta no prazo legal.</p>
+<p>Os dados de jogo e os pacotes de voz podem ser apagados a qualquer momento pelo próprio titular ao
+remover as vozes no app, limpar os dados do aplicativo ou desinstalá-lo. Se você acredita que algum
+dado seu foi tratado de forma diferente, entre em contato pelo e-mail acima para que possamos
 responder e, se necessário, corrigir esta política.</p>
 
-<h2>8. Alterações</h2>
+<h2>9. Alterações</h2>
 <p>Esta política pode ser atualizada para refletir mudanças no aplicativo ou na legislação. A versão
 vigente será sempre publicada nesta mesma página, com a data de atualização indicada no topo.</p>
 </body>
