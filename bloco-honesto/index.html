@@ -70,6 +70,21 @@ nonce. Se a conferência falhar, a conta não é criada.</p>
 <p>O e-mail <strong>não é exibido publicamente</strong> no ranking. O apelido e a pontuação são visíveis
 a outros jogadores que usam o ranking.</p>
 
+<h2>2.1 Lista de testadores do teste fechado (site separado do app)</h2>
+<p>Se você se cadastrar na página <code>https://blocohonesto.rebeek.com/testadores</code> para testar o
+Bloco Honesto antes do lançamento, guardamos o <strong>endereço de e-mail</strong> informado, a data do
+cadastro e a data/quantidade de convites enviados. Usamos esses dados somente para:</p>
+<ul>
+  <li>enviar o convite do teste fechado do Bloco Honesto por e-mail (com o link da Google Play);</li>
+  <li>incluir o e-mail na lista de testadores do teste fechado na Google Play Console, para que a Google Play libere a instalação;</li>
+  <li>controlar quem já recebeu o convite e evitar envios repetidos.</li>
+</ul>
+<p>O envio do e-mail é feito pelo operador <strong>Resend</strong> (remetente
+<code>Bloco Honesto &lt;suporte@rebeek.com&gt;</code>). O e-mail não é vendido nem usado para
+publicidade. Para sair da lista e ter o e-mail excluído, basta pedir para
+<a href="mailto:suporte@rebeek.com">suporte@rebeek.com</a>; a exclusão é feita em até 30 dias (e, se
+você já tiver aceitado o convite, pode sair do teste pela própria Google Play).</p>
+
 <h2>3. Permissões</h2>
 <p>O aplicativo solicita apenas duas permissões normais do Android:</p>
 <ul>
@@ -96,6 +111,8 @@ serviço, usamos os seguintes operadores:</p>
 <ul>
   <li><strong>Google</strong> - autenticação da conta Google (Login com Google). O tratamento pelo Google segue as políticas e os termos do próprio Google.</li>
   <li><strong>Cloudflare</strong> - túnel/proxy HTTPS de <code>blocohonesto.rebeek.com</code>, hospedagem das páginas estáticas em <code>rebeek.com</code> e armazenamento privado de cópias de backup (Cloudflare R2). Como em qualquer acesso à internet, o provedor pode registrar dados técnicos de conexão (como IP, data/hora, user-agent e recurso acessado) em logs de segurança e funcionamento.</li>
+  <li><strong>Resend</strong> - envio dos e-mails de convite do teste fechado para quem se cadastrou na página de testadores.</li>
+  <li><strong>Google Play Console</strong> - a lista de e-mails dos testadores é cadastrada pelo desenvolvedor no teste fechado da Google Play para liberar a instalação do app; o tratamento pela Google segue as políticas da Google.</li>
   <li><strong>Servidor próprio do desenvolvedor</strong> - banco PostgreSQL dedicado ao Bloco Honesto, separado de outros projetos, com acesso restrito.</li>
 </ul>
 <p>Os dados de conta, progresso e ranking não são usados para outras finalidades. Logs internos da API
