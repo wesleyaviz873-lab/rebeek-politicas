@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloco Honesto — Mix completo (v2)</title>
+<style>
+  :root { --bg1:#24499b; --bg2:#122a5c; --bg3:#0b1d43; --card:#142c60; --linha:#3a5a9c; --texto:#f4f8ff; --suave:#bbd0f5; --ouro:#ffd45c; --verde:#2fd475; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background: radial-gradient(circle at 50% 0%, var(--bg1) 0%, var(--bg2) 58%, var(--bg3) 100%); color:var(--texto);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 28px 16px 70px; }
+  h1 { font-size: 24px; margin: 0 0 6px; text-transform: uppercase; letter-spacing:.4px; line-height: 1.15; }
+  h1 span { color: var(--ouro); }
+  .sub { color: var(--suave); font-size: 13.5px; line-height: 1.6; margin: 0 0 18px; }
+  h2 { font-size: 16px; margin: 26px 0 10px; color: var(--ouro); text-transform: uppercase; letter-spacing: .6px; }
+  .card { background: var(--card); border: 1px solid var(--linha); border-radius: 16px; padding: 14px 14px; margin: 0 0 12px; }
+  .topo { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; justify-content: space-between; }
+  .nome { font-weight: 800; font-size: 15px; }
+  .tag { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.10); color: var(--suave); }
+  .tag.ok { background: #123f35; color: #9df4c8; border: 1px solid #2fbf82; }
+  .desc { color: var(--suave); font-size: 13px; line-height: 1.5; margin: 6px 0 10px; }
+  audio { width: 100%; height: 36px; }
+  button { border: 0; cursor: pointer; font-weight: 800; font-size: 13.5px; padding: 11px 14px; border-radius: 12px; font-family: inherit; }
+  .btn { background: linear-gradient(180deg,#55efa0,#22c86c); color: #06331b; box-shadow: 0 3px 0 #137a45; }
+  .btn.sec { background: transparent; color: var(--texto); border: 1px solid var(--linha); box-shadow: none; }
+  .btn.small { padding: 9px 12px; font-size: 12.5px; border-radius: 10px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .linha { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0 0; }
+  .estado { font-size: 13px; color: var(--ouro); margin-top: 10px; min-height: 19px; line-height: 1.4; }
+  .barra { background: rgba(0,0,0,.25); border-radius: 999px; height: 8px; overflow: hidden; margin-top: 10px; }
+  .barra i { display:block; height:100%; width:0; background: linear-gradient(90deg,#55efa0,#ffd45c); transition: width .15s linear; }
+  .estilos { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 4px; }
+  .pill { border: 1px solid var(--linha); background: rgba(0,0,0,.18); color: var(--suave); font-size: 12.5px; font-weight: 800; padding: 9px 11px; border-radius: 999px; }
+  .pill.ativo { background: #fff; color: #16326b; border-color: #fff; }
+  .aviso { background: rgba(255,212,92,.10); border: 1px solid rgba(255,212,92,.35); border-radius: 14px; padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #ffe9b0; margin: 0 0 14px; }
+  ul { margin: 6px 0 0; padding-left: 18px; color: var(--suave); font-size: 13px; line-height: 1.65; }
+  .nota { color: var(--suave); font-size: 12px; line-height: 1.5; margin-top: 8px; }
+  a { color: #ffe9b0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bloco Honesto — <span>mistura completa</span></h1>
+  <p class="sub">Agora com o comentarista falando <b>“Excelente!”</b> na hora da jogada, sininho de limpeza, música, ambiente de estádio e os aplausos. Escolha qual aplauso quer testar e ouça a sequência ou cada jogada isolada.</p>
+
+  <div class="aviso"><b>Volumes usados (os mesmos do app):</b> música da partida 0.26 · ambiente 0.18 · sininho 0.84 · voz da saudação 0.80 · aplauso pequeno 0.22 / grande 0.30, ambos reduzidos para 65% quando a voz está no ar. Enquanto a voz fala, a música cai para 62% e o ambiente para 80%.</div>
+
+  <h2>1. Escolha o aplauso</h2>
+  <div class="card">
+    <div class="estilos" id="estilos">
+      <button class="pill" data-estilo="none" type="button">Sem aplauso</button>
+      <button class="pill ativo" data-estilo="a" type="button">A · ElevenLabs v3 (só palmas)</button>
+      <button class="pill" data-estilo="b" type="button">B · ElevenLabs v2 (só palmas)</button>
+      <button class="pill" data-estilo="c" type="button">C · Palmas sintetizadas</button>
+    </div>
+    <div class="nota">Os aplausos novos foram feitos <b>só com palmas</b> (sem vozes nem “uh!” gerados por IA), porque a voz de empolgação boa já é a do comentarista (“Excelente!”, “Incrível!”, “E a torcida vai à loucura!”). O “Sem aplauso” mostra a mistura só com música + ambiente + voz.</div>
+  </div>
+
+  <h2>2. Mistura completa (música + estádio + voz + sininho + aplauso)</h2>
+  <div class="card">
+    <div class="topo"><span class="nome">Sequência: “Excelente!” → “Incrível!” → “E a torcida vai à loucura!”</span><span class="tag" id="tagSeq">parado</span></div>
+    <div class="desc">20 segundos de partida no Clássico com três jogadas: nota 3 (aplauso pequeno), nota 4 (aplauso grande) e combo forte (aplauso grande com a narração de embalo).</div>
+    <div class="linha">
+      <button class="btn" id="btnSeq" type="button">▶ Ouvir sequência completa (20 s)</button>
+      <button class="btn sec" id="btnParar" type="button" disabled>Parar</button>
+    </div>
+    <div class="estado" id="estado">Pronto para tocar.</div>
+    <div class="barra"><i id="barra"></i></div>
+  </div>
+
+  <div class="card">
+    <div class="topo"><span class="nome">Jogadas isoladas (cada uma dura ~7 s)</span></div>
+    <div class="desc">Começa com a música e o ambiente, entra o “place”, a limpeza, a voz e o aplauso; depois a música volta ao normal.</div>
+    <div class="linha">
+      <button class="btn sec small" data-jogada="excelente" type="button">“Excelente!” + aplauso pequeno</button>
+      <button class="btn sec small" data-jogada="incrivel" type="button">“Incrível!” + aplauso grande</button>
+      <button class="btn sec small" data-jogada="loucura" type="button">“E a torcida vai à loucura!” + grande</button>
+    </div>
+    <div class="estado" id="estadoJogada"></div>
+  </div>
+
+  <h2>3. Aplausos candidatos (para comparar)</h2>
+  <div class="card">
+    <div class="topo"><span class="nome">A · ElevenLabs v3 — palmas puras</span><span class="tag ok">em teste no mix</span></div>
+    <div class="desc">Pequeno (2,8 s, -16 LUFS) e grande (4,6 s, -14 LUFS).</div>
+    <div class="linha"><audio controls preload="none" src="raw/palmas_pequenas_v3.ogg"></audio></div>
+    <div class="linha"><audio controls preload="none" src="raw/palmas_grandes_v3.ogg"></audio></div>
+  </div>
+  <div class="card">
+    <div class="topo"><span class="nome">B · ElevenLabs v2 — palmas puras</span></div>
+    <div class="desc">Mesmos tamanhos e volumes, geração mais “redonda”.</div>
+    <div class="linha"><audio controls preload="none" src="raw/palmas_pequenas_v2b.ogg"></audio></div>
+    <div class="linha"><audio controls preload="none" src="raw/palmas_grandes_v2b.ogg"></audio></div>
+  </div>
+  <div class="card">
+    <div class="topo"><span class="nome">C · Palmas sintetizadas (sem IA, feitas no projeto)</span></div>
+    <div class="desc">Muitas palmas aleatórias + sala, 100% determinísticas (pequeno 2,8 s / grande 4,8 s).</div>
+    <div class="linha"><audio controls preload="none" src="raw/palmas_pequenas_sint.ogg"></audio></div>
+    <div class="linha"><audio controls preload="none" src="raw/palmas_grandes_sint.ogg"></audio></div>
+  </div>
+  <div class="card">
+    <div class="topo"><span class="nome">Aplauso antigo (o que você achou estranho)</span><span class="tag">v1</span></div>
+    <div class="desc">Gerado com “cheers” (vozes de torcida sintéticas) — provavelmente é o que soou estranho no meio da voz real da comentarista.</div>
+    <div class="linha"><audio controls preload="none" src="raw/amb_aplausos_pequenos.ogg"></audio></div>
+    <div class="linha"><audio controls preload="none" src="raw/amb_aplausos_grandes.ogg"></audio></div>
+  </div>
+
+  <h2>4. Trilhas e ambiente (referência)</h2>
+  <div class="card">
+    <div class="topo"><span class="nome">Partida Clássico + ambiente de estádio</span></div>
+    <div class="linha"><audio controls preload="none" src="raw/music_game_classic_loop.ogg"></audio></div>
+    <div class="linha"><audio controls preload="none" src="raw/amb_estadio_loop.ogg"></audio></div>
+    <div class="nota">As outras trilhas (tela inicial, casa Clássico/Extremo, partida Extremo) estão na <a href="../ouvir-audio-q7m2/">página v1</a>.</div>
+  </div>
+
+  <h2>Como a mistura foi montada</h2>
+  <ul>
+    <li><b>Jogada nota 3</b> (ex.: 2 linhas + combo 2 ou 3 linhas): sininho <code>sfx_clear_multi</code> em 0.84 + comentarista <b>“Excelente!”</b> em 0.80 + aplauso pequeno em 0.22×0.65 durante a voz; música cai para 62% e ambiente para 80% por 1,2 s (duração real do áudio da voz) e depois volta.</li>
+    <li><b>Jogada nota 4</b> (4 linhas ou combo forte): sininho <code>sfx_clear_huge</code> + <b>“Incrível!”</b> + aplauso grande em 0.30×0.65; mesma abaixada da música/ambiente por 1,3 s.</li>
+    <li><b>Combo forte</b>: <b>“E a torcida vai à loucura!”</b> (2,2 s) + aplauso grande; música abaixada por 2,2 s.</li>
+    <li><b>Respiro entre aplausos:</b> 7 s entre reações do mesmo nível (ou 2,5 s para subir de pequeno para grande), por isso na sequência cada jogada tem um tempo diferente.</li>
+    <li><b>Rótulos dos botões:</b> “A/B/C” mudam apenas o aplauso usado na mistura; a voz, o sininho e os volumes são os mesmos.</li>
+  </ul>
+</div>
+
+<script>
+(function () {
+  var R = 'raw/';
+  var V = { music: 0.26, amb: 0.18, duckMusic: 0.62, duckAmb: 0.80, voice: 0.80, sfx: 0.84, place: 0.82,
+            small: 0.22, big: 0.30, underVoice: 0.65 };
+  var APLAUSO = {
+    none: null,
+    a: { small: 'palmas_pequenas_v3.ogg', big: 'palmas_grandes_v3.ogg' },
+    b: { small: 'palmas_pequenas_v2b.ogg', big: 'palmas_grandes_v2b.ogg' },
+    c: { small: 'palmas_pequenas_sint.ogg', big: 'palmas_grandes_sint.ogg' }
+  };
+  var JOGADAS = {
+    excelente: { voz: 'ch_clear3_01.ogg', dur: 1200, chime: 'sfx_clear_multi.ogg', aplauso: 'small',
+                 rotulo: 'Jogada nota 3: “Excelente!” + sininho + aplauso pequeno' },
+    incrivel: { voz: 'ch_clear4_01.ogg', dur: 1280, chime: 'sfx_clear_huge.ogg', aplauso: 'big',
+                rotulo: 'Jogada nota 4: “Incrível!” + sininho + aplauso grande' },
+    loucura: { voz: 'ch_hype_07.ogg', dur: 2240, chime: 'sfx_clear_huge.ogg', aplauso: 'big',
+               rotulo: 'Combo forte: “E a torcida vai à loucura!” + aplauso grande' }
+  };
+  var estilo = 'a';
+  var sessoes = [];   // áudios criados na sessão atual
+  var timers = [];
+  var rampTimers = [];
+  var progressoTimer = null;
+  var mix = { music: null, amb: null };
+
+  function agora() { return Date.now(); }
+
+  function pararTudo(msg) {
+    timers.forEach(function (t) { clearTimeout(t); });
+    rampTimers.forEach(function (t) { clearInterval(t); });
+    timers = []; rampTimers = [];
+    if (progressoTimer) { clearInterval(progressoTimer); progressoTimer = null; }
+    sessoes.forEach(function (a) { try { a.pause(); } catch (e) {} });
+    sessoes = [];
+    mix = { music: null, amb: null };
+    document.getElementById('btnSeq').disabled = false;
+    document.getElementById('btnParar').disabled = true;
+    document.getElementById('tagSeq').textContent = 'parado';
+    document.getElementById('barra').style.width = '0%';
+    document.getElementById('estado').textContent = msg || 'Pronto para tocar.';
+    document.getElementById('estadoJogada').textContent = '';
+  }
+
+  function em(ms, fn) { timers.push(setTimeout(fn, ms)); }
+
+  function criar(src, loop, vol) {
+    var a = new Audio(R + src);
+    a.loop = !!loop;
+    a.volume = Math.max(0, Math.min(1, vol));
+    a.play().catch(function () {});
+    sessoes.push(a);
+    return a;
+  }
+
+  function tocar(src, vol) {
+    return criar(src, false, vol);
+  }
+
+  function rampa(audio, alvo, ms) {
+    if (!audio) return;
+    var passos = Math.max(1, Math.round(ms / 50));
+    var inicial = audio.volume;
+    var i = 0;
+    var t = setInterval(function () {
+      i++;
+      audio.volume = Math.max(0, Math.min(1, inicial + (alvo - inicial) * (i / passos)));
+      if (i >= passos) clearInterval(t);
+    }, 50);
+    rampTimers.push(t);
+  }
+
+  function base() {
+    pararTudo('');
+    mix.music = criar('music_game_classic_loop.ogg', true, V.music);
+    mix.amb = criar('amb_estadio_loop.ogg', true, V.amb);
+  }
+
+  function dispararJogada(chave, atrasoMs) {
+    var j = JOGADAS[chave];
+    em(Math.max(0, atrasoMs - 160), function () {
+      tocar('sfx_place.ogg', 0.82);
+    });
+    em(atrasoMs, function () {
+      document.getElementById('estado').textContent = j.rotulo;
+      document.getElementById('estadoJogada').textContent = j.rotulo;
+      // voz/saudação no ar: música e ambiente abaixam e voltam depois da duração real do áudio
+      rampa(mix.music, V.music * V.duckMusic, 250);
+      rampa(mix.amb, V.amb * V.duckAmb, 250);
+      tocar(j.chime, V.sfx);
+      tocar(j.voz, V.voice);
+      var tab = APLAUSO[estilo];
+      if (tab) {
+        var vol = V[j.aplauso] * V.underVoice; // a plateia entra com a voz no ar
+        tocar(tab[j.aplauso], vol);
+      }
+      em(j.dur, function () {
+        rampa(mix.music, V.music, 350);
+        rampa(mix.amb, V.amb, 350);
+      });
+    });
+  }
+
+  function tocarJogada(chave) {
+    base();
+    document.getElementById('tagSeq').textContent = 'jogada isolada';
+    document.getElementById('btnParar').disabled = false;
+    document.getElementById('estado').textContent = 'Música + ambiente...';
+    dispararJogada(chave, 1500);
+    em(1500 + JOGADAS[chave].dur + 3200, function () { pararTudo('Fim da jogada.'); });
+  }
+
+  function tocarSequencia() {
+    base();
+    document.getElementById('btnSeq').disabled = true;
+    document.getElementById('btnParar').disabled = false;
+    document.getElementById('tagSeq').textContent = 'tocando';
+    document.getElementById('estado').textContent = 'Partida Clássico + estádio...';
+    var total = 20500;
+    var inicio = agora();
+    dispararJogada('excelente', 1500);
+    dispararJogada('incrivel', 7300);
+    dispararJogada('loucura', 13200);
+    em(total, function () { pararTudo('Fim da sequência.'); });
+    var barra = document.getElementById('barra');
+    progressoTimer = setInterval(function () {
+      barra.style.width = Math.min(100, ((agora() - inicio) / total) * 100).toFixed(1) + '%';
+    }, 100);
+  }
+
+  document.getElementById('btnSeq').addEventListener('click', tocarSequencia);
+  document.getElementById('btnParar').addEventListener('click', function () { pararTudo('Parado.'); });
+  document.querySelectorAll('[data-jogada]').forEach(function (b) {
+    b.addEventListener('click', function () { tocarJogada(b.getAttribute('data-jogada')); });
+  });
+  document.querySelectorAll('#estilos .pill').forEach(function (b) {
+    b.addEventListener('click', function () {
+      estilo = b.getAttribute('data-estilo');
+      document.querySelectorAll('#estilos .pill').forEach(function (x) { x.classList.toggle('ativo', x === b); });
+    });
+  });
+})();
+</script>
+</body>
+</html>
