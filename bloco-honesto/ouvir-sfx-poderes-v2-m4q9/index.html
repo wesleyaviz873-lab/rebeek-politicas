@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bloco Honesto — sons dos poderes v2 (prévia)</title>
+<style>
+  :root { --card:#142c60; --linha:#3a5a9c; --texto:#f4f8ff; --suave:#bbd0f5; --ouro:#ffd45c; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:radial-gradient(circle at 50% 0%,#24499b 0%,#122a5c 58%,#0b1d43 100%); color:var(--texto);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 12px 56px; }
+  h1 { font-size: 21px; margin: 0 0 6px; text-transform: uppercase; letter-spacing:.4px; line-height:1.2; }
+  h1 span { color: var(--ouro); }
+  h2 { font-size: 17px; margin: 26px 0 4px; color: var(--ouro); }
+  .sub { color: var(--suave); font-size: 13px; line-height: 1.5; margin: 0 0 10px; }
+  .aviso { background: rgba(255,212,92,.10); border: 1px solid rgba(255,212,92,.35); border-radius: 14px; padding: 11px 13px; font-size: 13px; line-height: 1.55; color: #ffe9b0; margin: 0 0 8px; }
+  .card { background: var(--card); border: 1px solid var(--linha); border-radius: 16px; padding: 10px 12px; margin: 0 0 8px; }
+  .hoje { display:flex; align-items:center; gap:8px; padding: 4px 0 9px; margin-bottom: 7px; border-bottom: 1px dashed rgba(255,255,255,.16); color: var(--suave); font-size: 12px; }
+  .hoje b { width: 116px; flex:none; color:#fff; font-size: 12px; }
+  .cand { padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,.07); }
+  .cand:last-child { border-bottom: 0; }
+  .topo { display:flex; gap:8px; align-items:baseline; justify-content:space-between; margin-bottom:4px; }
+  .nome { font-weight: 800; font-size: 13.5px; line-height:1.25; }
+  .tag { font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 999px; background: rgba(255,255,255,.10); color: var(--suave); white-space:nowrap; }
+  audio { width: 100%; height: 34px; display:block; }
+  .hoje audio { flex:1; min-width:0; }
+  .nota { color: var(--suave); font-size: 12px; line-height:1.5; margin: 2px 0 0; }
+  .rodape { color: var(--suave); font-size: 12px; line-height:1.5; margin-top: 22px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Bloco Honesto — <span>sons dos poderes · v2</span></h1>
+  <p class="sub">A primeira leva (sintetizada do zero) ficou artificial; esta foi gerada na ElevenLabs (efeitos de som, mesmo plano pago das trilhas/aplausos), com cara de desenho animado. Toque para ouvir cada opção e diga qual quer em cada poder. Ainda <b>não</b> está aplicado no app.</p>
+  <div class="aviso">Ouça no celular. Cada seção começa com o som <b>que o app usa hoje</b> e depois vem as opções novas. Me responda tipo: <b>“Bomba I, Picareta C, Lâmina B, Dica A”</b>.</div>
+  <h2>💣 Bomba</h2>
+  <p class="sub">“Bombinha” de desenho animado: estouro curto e brincalhão (o som de hoje no app é um trovão).</p>
+  <div class="card">
+    <div class="linha hoje"><b>Trovão (hoje)</b><audio controls preload="none" src="raw/sfx_thunder.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">A - bombinha classica de desenho</span><span class="tag">1,11 s</span></div><audio controls preload="none" src="raw/bomba_v2_a.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">B - poof-boom fofo e redondo</span><span class="tag">1,02 s</span></div><audio controls preload="none" src="raw/bomba_v2_b.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">C - pavio + POW gordo</span><span class="tag">1,22 s</span></div><audio controls preload="none" src="raw/bomba_v2_c.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">D - bloop + BOOM com quique</span><span class="tag">0,79 s</span></div><audio controls preload="none" src="raw/bomba_v2_d.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">E - BAM! de desenho (pop + boom medio)</span><span class="tag">1,01 s</span></div><audio controls preload="none" src="raw/bomba_v2_e.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">F - pavio + KABOOM com estalo e faisca</span><span class="tag">0,98 s</span></div><audio controls preload="none" src="raw/bomba_v2_f.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">G - POOF! fofo com crocancia</span><span class="tag">1,09 s</span></div><audio controls preload="none" src="raw/bomba_v2_g.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">H - KA-POW com quique no fim</span><span class="tag">1,06 s</span></div><audio controls preload="none" src="raw/bomba_v2_h.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">I - BAM! estalado e brilhante</span><span class="tag">0,91 s</span></div><audio controls preload="none" src="raw/bomba_v2_i.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">J - POP-BOOM de sacola de papel</span><span class="tag">0,60 s</span></div><audio controls preload="none" src="raw/bomba_v2_j.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">K - busca-pé + explosao de desenho</span><span class="tag">1,23 s</span></div><audio controls preload="none" src="raw/bomba_v2_k.ogg"></audio></div>
+  </div>
+<p class="nota">Dica: no alto-falante do celular, as opções com mais “estalo” no médio (I, K, F, A, E, J) costumam soar mais de desenho; B, C, D, G e H são mais graves.</p>
+  <h2>⛏️ Picareta (Quebra)</h2>
+  <p class="sub">“Taque-taque” de picareta batendo na pedra (hoje o app usa o mesmo trovão da Bomba).</p>
+  <div class="card">
+    <div class="linha hoje"><b>Trovão (hoje)</b><audio controls preload="none" src="raw/sfx_thunder.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">A - taque-taque na pedra</span><span class="tag">0,93 s</span></div><audio controls preload="none" src="raw/picareta_v2_a.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">B - picada forte + pedra rachando</span><span class="tag">0,70 s</span></div><audio controls preload="none" src="raw/picareta_v2_b.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">C - tink-tink de desenho + pedrinhas</span><span class="tag">1,01 s</span></div><audio controls preload="none" src="raw/picareta_v2_c.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">D - taque-taque claro e encorpado</span><span class="tag">1,17 s</span></div><audio controls preload="none" src="raw/picareta_v2_d.ogg"></audio></div>
+  </div>
+<p class="nota">A e B são mais metálicas/agudas; C e D são mais de desenho e encorpadas.</p>
+  <h2>🁣 Lâmina (dominó)</h2>
+  <p class="sub">Peças caindo em cascata, efeito dominó (hoje o app usa o sininho de limpeza).</p>
+  <div class="card">
+    <div class="linha hoje"><b>Sininho (hoje)</b><audio controls preload="none" src="raw/sfx_clear_line.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">A - domino de madeira em cascata</span><span class="tag">1,61 s</span></div><audio controls preload="none" src="raw/lamina_v2_a.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">B - domino + sininho magico no fim</span><span class="tag">1,43 s</span></div><audio controls preload="none" src="raw/lamina_v2_b.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">C - dominos rapidos da esquerda p/ direita</span><span class="tag">1,46 s</span></div><audio controls preload="none" src="raw/lamina_v2_c.ogg"></audio></div>
+  </div>
+<p class="nota">A é só madeira em cascata; B termina com um sininho mágico; C é uma sequência rápida e crescente.</p>
+  <h2>💡 Dica (lâmpada)</h2>
+  <p class="sub">“Ploc/ding” de ideia de desenho animado (hoje o app usa só o clique de botão).</p>
+  <div class="card">
+    <div class="linha hoje"><b>Clique (hoje)</b><audio controls preload="none" src="raw/sfx_button.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">A - pop + ding-ding de ideia</span><span class="tag">0,99 s</span></div><audio controls preload="none" src="raw/dica_v2_a.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">B - pop + sino cristalino com brilho</span><span class="tag">0,86 s</span></div><audio controls preload="none" src="raw/dica_v2_b.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">C - arpejo magico de sinos</span><span class="tag">1,08 s</span></div><audio controls preload="none" src="raw/dica_v2_c.ogg"></audio></div>
+    <div class="cand"><div class="topo"><span class="nome">D - ding! de lampada classica</span><span class="tag">0,92 s</span></div><audio controls preload="none" src="raw/dica_v2_d.ogg"></audio></div>
+  </div>
+<p class="nota">A é “pop + ding-ding”; B é um sino cristalino único; C é um arpejo de sinos; D é o “ding!” clássico de lâmpada.</p>
+  <p class="rodape">Origem: ElevenLabs Sound Effects v3 (plano Starter pago, uso comercial liberado), prompts novos para cada opção, masterizadas em ~−15,5 LUFS e convertidas para OGG. Script: <code>experimentos/audio-trilha/gerar_sfx_poderes_v2.py</code>.</p>
+</div>
+</body>
+</html>
